@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tây Nguyên Food | Ăn Sạch - Sống Khỏe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              DEFAULT: '#11552B',
+              dark: '#0B3B1D',
+              light: '#1A733C',
+            },
+            highland: {
+              gold: '#E6C775',
+              cream: '#F8F6F0',
+              sand: '#EFECE2',
+            },
+            shopee: {
+              DEFAULT: '#EE4D2D',
+              dark: '#C9381B',
+            },
+            tiktok: {
+              DEFAULT: '#121316',
+              cyan: '#25F4EE',
+              pink: '#FE2C55',
+            },
+            zalo: {
+              DEFAULT: '#0068FF',
+              dark: '#0052CC',
+              light: '#EBF3FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #E8E4D8;
+      color: #1A241E;
+      overflow-x: hidden;
+    }
+
+    /* 1. Tactile Press */
+    .bento-card {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.22s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(17, 85, 43, 0.16);
+    }
+
+    .bento-card:active {
+      transform: scale(0.96);
+    }
+
+    /* 2. Shimmer CTA */
+    .cta-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-25deg);
+      animation: shimmer-sweep 3.5s infinite;
+    }
+
+    @keyframes shimmer-sweep {
+      0% { left: -100%; }
+      28% { left: 160%; }
+      100% { left: 160%; }
+    }
+
+    /* 3. Logo Pulse Halo */
+    .logo-pulse {
+      animation: pulse-gold 2.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 199, 117, 0.65); }
+      50% { box-shadow: 0 0 0 8px rgba(230, 199, 117, 0); }
+    }
+
+    /* 4. Live Blinking Dot */
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #FE2C55;
+      border-radius: 50%;
+      display: inline-block;
+      animation: blink-dot 1.2s infinite ease-in-out;
+    }
+
+    @keyframes blink-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.35); }
+    }
+
+    /* 5. Staggered Entrance */
+    .bento-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: slide-up-fade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+    .delay-5 { animation-delay: 0.30s; }
+
+    @keyframes slide-up-fade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 6. Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 7. Accordion Smooth Expand cho cụm 3 Group Zalo */
+    .zalo-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .zalo-drawer.open {
+      grid-template-rows: 1fr;
+    }
+    .zalo-drawer-inner {
+      overflow: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex justify-center min-h-[100dvh]">
+
+  <main class="w-full max-w-[430px] bg-highland-cream min-h-[100dvh] shadow-2xl relative flex flex-col justify-between pb-8 overflow-hidden">
+
+    <div class="absolute top-0 left-0 right-0 h-44 bg-gradient-to-b from-forest/10 to-transparent pointer-events-none"></div>
+
+    <div class="px-4 pt-7 z-10 space-y-4">
+
+      <!-- TẦNG 1: BRAND HEADER -->
+      <header class="flex flex-col items-center text-center bento-reveal">
+        <div class="relative mb-3">
+          <div class="w-24 h-24 rounded-full bg-forest p-1 border-2 border-highland-gold logo-pulse overflow-hidden shadow-md flex items-center justify-center">
+            <img src="avt.jpg" alt="Tây Nguyên Food Logo" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden flex-col items-center justify-center text-highland-gold font-extrabold text-xs leading-tight">
+              <span>TÂY NGUYÊN</span>
+              <span class="text-[10px] font-semibold">FOOD</span>
+            </div>
+          </div>
+          <div class="absolute bottom-0 right-0 bg-forest text-highland-gold w-7 h-7 rounded-full flex items-center justify-center border-2 border-highland-cream shadow-sm" title="Thương hiệu chính hãng">
+            <i data-lucide="badge-check" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <h1 class="text-xl font-extrabold tracking-tight text-forest">
+          TÂY NGUYÊN FOOD - VIỆT NAM
+        </h1>
+        <p class="text-xs font-medium text-gray-600 mt-1 max-w-[300px] leading-relaxed">
+          <span class="text-forest font-bold">Ăn sạch - Sống khỏe</span>
+        </p>
+
+        <!-- Marquee Bar -->
+        <div class="w-full mt-3.5 bg-forest/5 border border-forest/10 rounded-full py-1.5 overflow-hidden">
+          <div class="marquee-track text-[11px] font-semibold text-forest">
+            <span class="mx-3">✦ Không phụ gia</span>
+            <span class="mx-3">✦ Không chất bảo quản</span>
+            <span class="mx-3">✦ Không màu nhân tạo</span>
+            <span class="mx-3">✦ Thực phẩm healthy từ nông sản Việt</span>
+            <span class="mx-3">✦ Không phụ gia</span>
+            <span class="mx-3">✦ Không chất bảo quản</span>
+            <span class="mx-3">✦ Không màu nhân tạo</span>
+            <span class="mx-3">✦ Thực phẩm healthy từ nông sản Việt</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- TẦNG 2: KHU VỰC CHỐT ĐƠN CHÍNH (50:50) -->
+      <section class="grid grid-cols-2 gap-3 bento-reveal delay-1">
+
+        <!-- SHOPEE -->
+        <a href="https://shopee.vn" target="_blank" rel="noopener"
+           class="bento-card cta-shimmer bg-gradient-to-br from-shopee to-shopee-dark text-white rounded-3xl p-4 flex flex-col justify-between min-h-[164px] relative shadow-lg shadow-shopee/25">
+          <div class="flex justify-between items-start gap-1.5">
+            <div class="w-10 h-10 rounded-2xl bg-white text-shopee flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a3.5 3.5 0 0 0-3.5 3.5V7H5.75A1.75 1.75 0 0 0 4 8.75v10.5A2.75 2.75 0 0 0 6.75 22h10.5A2.75 2.75 0 0 0 20 19.25V8.75A1.75 1.75 0 0 0 18.25 7H15.5V5.5A3.5 3.5 0 0 0 12 2zm-2 3.5a2 2 0 1 1 4 0V7h-4V5.5zm4.6 7.1c-.4-.3-1-.5-1.8-.5-1.1 0-1.8.5-1.8 1.2 0 .7.6 1.1 1.9 1.4 1.6.4 2.6 1.1 2.6 2.5 0 1.6-1.3 2.7-3.3 2.7-1.2 0-2.3-.4-3-1l.9-1.3c.6.5 1.4.8 2.1.8 1.1 0 1.7-.5 1.7-1.2 0-.7-.5-1.1-1.9-1.4-1.6-.4-2.5-1.1-2.5-2.5 0-1.5 1.2-2.6 3.1-2.6 1.1 0 2 .3 2.7.8l-.8 1.3z"/>
+              </svg>
+            </div>
+            <div class="flex flex-col items-end gap-1 min-w-0">
+              <span class="bg-highland-gold text-forest-dark text-[9.5px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-tight shadow-sm whitespace-nowrap">
+                Voucher 50k
+              </span>
+              <span class="bg-highland-gold text-forest-dark text-[9.5px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-tight shadow-sm whitespace-nowrap">
+                Tặng bình giữ nhiệt
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <p class="text-white/85 text-[11px] font-medium">Gian hàng chính hãng</p>
+            <div class="flex items-center justify-between mt-1">
+              <h2 class="text-lg font-extrabold tracking-tight">Shopee</h2>
+              <div class="w-7 h-7 rounded-full bg-white text-shopee flex items-center justify-center shadow-sm">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- TIKTOK SHOP -->
+        <a href="https://tiktok.com" target="_blank" rel="noopener"
+           class="bento-card cta-shimmer bg-tiktok text-white rounded-3xl p-4 flex flex-col justify-between min-h-[164px] relative shadow-lg shadow-black/20 border border-white/10">
+          <div class="flex justify-between items-start gap-1">
+            <div class="w-10 h-10 rounded-2xl bg-white/10 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </div>
+            <span class="flex items-center gap-1 bg-white/10 text-white text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">
+              <span class="live-dot"></span> Deal
+            </span>
+          </div>
+
+          <div class="mt-4">
+            <p class="text-gray-400 text-[11px] font-medium">Video & Live</p>
+            <div class="flex items-center justify-between mt-1">
+              <h2 class="text-lg font-extrabold tracking-tight">TikTok</h2>
+              <div class="w-7 h-7 rounded-full bg-white/15 text-white flex items-center justify-center">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2.5]"></i>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- TẦNG 3: SẢN PHẨM PHỄU / BEST-SELLER CAROUSEL -->
+      <section class="bento-reveal delay-2">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-forest flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i>
+            Sản phẩm hot nên dùng thử
+          </h3>
+          <span class="text-[11px] font-medium text-gray-500">Vuốt xem →</span>
+        </div>
+
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
+
+          <a href="https://shopee.vn" target="_blank" rel="noopener"
+   class="bento-card snap-start shrink-0 w-[225px] bg-white rounded-2xl p-3 border border-forest/10 flex items-center gap-3 shadow-sm">
+  <img src="C:\Users\NGỌC NHƯ\Downloads\_MG_5943 RS.jpg" alt="Trà gạo lứt Tây Nguyên Food"
+       class="w-12 h-12 rounded-xl object-cover bg-highland-sand shrink-0 border border-forest/10"
+       loading="lazy" />
+  <div class="min-w-0 flex-1">
+    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Best Seller</span>
+    <h4 class="text-xs font-bold text-gray-900 truncate mt-0.5">Trà gạo lứt</h4>
+    <p class="text-[11px] text-gray-500 truncate">Bổ khí dưỡng huyết, giảm tích nước hiệu quả</p>
+  </div>
+</a>
+
+          <a href="https://shopee.vn" target="_blank" class="bento-card snap-start shrink-0 w-[225px] bg-white rounded-2xl p-3 border border-forest/10 flex items-center gap-3 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-highland-sand flex items-center justify-center shrink-0 text-xl">
+              ☕
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Must try</span>
+              <h4 class="text-xs font-bold text-gray-900 truncate mt-0.5">Cà phê hòa tan 3in1</h4>
+              <p class="text-[11px] text-gray-500 truncate">Đậm vị, sánh thơm như cà phê pha phin</p>
+            </div>
+          </a>
+
+          <a href="https://shopee.vn" target="_blank" class="bento-card snap-start shrink-0 w-[225px] bg-white rounded-2xl p-3 border border-forest/10 flex items-center gap-3 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-highland-sand flex items-center justify-center shrink-0 text-xl">
+              🥜
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-bold text-forest bg-forest/10 px-1.5 py-0.5 rounded">Đặc sản</span>
+              <h4 class="text-xs font-bold text-gray-900 truncate mt-0.5">Granola</h4>
+              <p class="text-[11px] text-gray-500 truncate">81% hạt loại 1, không đường, sấy giòn cùng mật ong rừng nguyên chất</p>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- TẦNG 4: KÊNH KẾT NỐI & CỘNG ĐỒNG ZALO SĂN DEAL (3 GROUPS) -->
+      <section class="space-y-2.5 bento-reveal delay-3">
+
+        <!-- CỤM ZALO GROUP SĂN DEAL (Interactive Accordion Card) -->
+        <div class="bg-white rounded-2xl border border-zalo/20 shadow-sm overflow-hidden">
+          <!-- Header bấm mở/đóng -->
+          <div onclick="toggleZaloGroups()" class="bento-card p-3.5 flex items-center justify-between select-none">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-zalo text-white flex flex-col items-center justify-center font-extrabold shadow-sm shrink-0">
+                <span class="text-xs leading-none">Zalo</span>
+                <span class="text-[8px] font-semibold opacity-90 mt-0.5">VIP</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="text-sm font-extrabold text-gray-900 truncate">Group Zalo Săn Deal</h3>
+                  <span class="text-[10px] font-extrabold bg-zalo-light text-zalo px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zalo animate-ping"></span>
+                    3 Nhóm
+                  </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5 truncate">Bấm chọn nhóm để nhận mã giảm giá mỗi ngày</p>
+              </div>
+            </div>
+            <div id="zalo-chevron" class="w-8 h-8 rounded-full bg-zalo-light/70 text-zalo flex items-center justify-center shrink-0 transition-transform duration-300">
+              <i data-lucide="chevron-down" class="w-4 h-4 stroke-[2.5]"></i>
+            </div>
+          </div>
+
+          <!-- Danh sách 3 Group Zalo trượt mở mượt mà -->
+          <div id="zalo-drawer" class="zalo-drawer open">
+            <div class="zalo-drawer-inner">
+              <div class="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-gray-100 bg-zalo-light/30">
+
+                <!-- Group 1 -->
+                <a href="https://zalo.me" target="_blank" rel="noopener"
+                   class="bento-card bg-white rounded-xl p-2.5 border border-zalo/15 flex items-center justify-between shadow-2xs">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-zalo text-white text-xs font-extrabold flex items-center justify-center shrink-0">01</span>
+                    <div class="min-w-0">
+                      <h4 class="text-xs font-extrabold text-gray-900 truncate">Flash Deal mỗi ngày #1</h4>
+                      <p class="text-[10.5px] text-emerald-600 font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Đang mở • Deal Flash Sale 
+                      </p>
+                    </div>
+                  </div>
+                  <span class="bg-zalo text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 flex items-center gap-1">
+                    Vào nhóm <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                  </span>
+                </a>
+
+                <!-- Group 2 -->
+                <a href="https://zalo.me" target="_blank" rel="noopener"
+                   class="bento-card bg-white rounded-xl p-2.5 border border-zalo/15 flex items-center justify-between shadow-2xs">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-zalo text-white text-xs font-extrabold flex items-center justify-center shrink-0">02</span>
+                    <div class="min-w-0">
+                      <h4 class="text-xs font-extrabold text-gray-900 truncate">Flash Deal mỗi ngày #2</h4>
+                      <p class="text-[10.5px] text-emerald-600 font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Đang mở • Deal Flash Sale
+                      </p>
+                    </div>
+                  </div>
+                  <span class="bg-zalo text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 flex items-center gap-1">
+                    Vào nhóm <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                  </span>
+                </a>
+
+                <!-- Group 3 -->
+                <a href="https://zalo.me" target="_blank" rel="noopener"
+                   class="bento-card bg-white rounded-xl p-2.5 border border-zalo/15 flex items-center justify-between shadow-2xs">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-lg bg-zalo text-white text-xs font-extrabold flex items-center justify-center shrink-0">03</span>
+                    <div class="min-w-0">
+                      <h4 class="text-xs font-extrabold text-gray-900 truncate">Flash Deal mỗi ngày #3</h4>
+                      <p class="text-[10.5px] text-amber-600 font-semibold flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Đang mở • 
+                      </p>
+                    </div>
+                  </div>
+                  <span class="bg-zalo text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shrink-0 flex items-center gap-1">
+                    Vào nhóm <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                  </span>
+                </a>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid 2 cột: Fanpage & Hotline -->
+        <div class="grid grid-cols-2 gap-2.5">
+
+          <!-- Fanpage -->
+          <a href="https://facebook.com" target="_blank" rel="noopener"
+             class="bento-card bg-white rounded-2xl p-3.5 border border-gray-100 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-9 h-9 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shadow-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                </svg>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400"></i>
+            </div>
+            <div>
+              <h3 class="text-xs font-extrabold text-gray-900">Fanpage</h3>
+              <p class="text-[11px] text-gray-500 mt-0.5">Tây Nguyên Food - Việt Nam</p>
+            </div>
+          </a>
+
+          <!-- Hotline -->
+          <div onclick="handleHotline('0933151151')"
+               class="bento-card bg-white rounded-2xl p-3.5 border border-gray-100 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-9 h-9 rounded-xl bg-forest text-highland-gold flex items-center justify-center shadow-sm">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+              </div>
+              <span class="text-[10px] font-bold text-forest bg-forest/10 px-2 py-0.5 rounded-full">Gọi Hotline</span>
+            </div>
+            <div>
+              <h3 class="text-xs font-extrabold text-gray-900">0933.151.151</h3>
+              <p class="text-[11px] text-gray-500 mt-0.5">CSKH</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <footer class="text-center mt-6 px-4 bento-reveal delay-5">
+      <p class="text-[11px] font-semibold text-forest/70">© 2026 Tây Nguyên Food Việt Nam • Ăn Sạch - Sống Khỏe</p>
+    </footer>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-forest-dark text-highland-gold text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+      <span id="toast-msg">Đã sao chép số Hotline!</span>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    // Đóng/Mở cụm 3 Group Zalo
+    function toggleZaloGroups() {
+      const drawer = document.getElementById('zalo-drawer');
+      const chevron = document.getElementById('zalo-chevron');
+      drawer.classList.toggle('open');
+      chevron.style.transform = drawer.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    // Xoay mũi tên mặc định vì đang mở sẵn
+    document.getElementById('zalo-chevron').style.transform = 'rotate(180deg)';
+
+    function handleHotline(phone) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(phone);
+      }
+      showToast(`Đã sao chép SĐT: ${phone}`);
+      setTimeout(() => {
+        window.location.href = `tel:${phone}`;
+      }, 450);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
