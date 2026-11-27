@@ -194,7 +194,7 @@
   <main class="w-full max-w-[430px] min-h-[100dvh] shadow-2xl relative flex flex-col justify-between pb-8 overflow-hidden bg-[#DCE8C8]">
 
     <!-- ẢNH NỀN BẰNG THẺ IMG (Kích thước khuyên dùng: 860x1920px, đặt cùng thư mục với index.html) -->
-    <img src="bg_tnf"
+    <img src="bg_tnf.jpg"
          alt=""
          aria-hidden="true"
          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
@@ -377,7 +377,7 @@
                class="bento-card showcase-item shrink-0 w-[176px] bg-white rounded-2xl p-2.5 border border-forest/10 shadow-sm flex flex-col justify-between">
               <div>
                 <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-highland-sand mb-2 relative">
-                  <img src="mychu.jpg" alt="Mỳ chũ Tây Nguyên Food" class="w-full h-full object-cover" loading="lazy" />
+                  <img src="mychu.jpg" alt="Mì chũ Tây Nguyên Food" class="w-full h-full object-cover" loading="lazy" />
                   <span class="absolute top-1.5 left-1.5 bg-highland-gold text-forest-dark text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
                     04 • Healthy
                   </span>
@@ -618,7 +618,12 @@
     let isUserInteracting = false;
     let resumeTimer = null;
     let lastTime = null;
-    const scrollSpeedPxPerSec = 28;
+    let exactScrollLeft = marqueeWrapper.scrollLeft || 0;
+    const scrollSpeedPxPerSec = 36;
+
+    function getHalfWidth() {
+      return marqueeTrack.scrollWidth / 2;
+    }
 
     function clearFocus() {
       marqueeTrack.classList.remove('has-focus');
@@ -630,6 +635,7 @@
       clearTimeout(resumeTimer);
       if (delayResumeMs > 0) {
         resumeTimer = setTimeout(() => {
+          exactScrollLeft = marqueeWrapper.scrollLeft;
           isUserInteracting = false;
           clearFocus();
           lastTime = performance.now();
@@ -639,30 +645,44 @@
 
     function stepMarquee(now) {
       if (lastTime === null) lastTime = now;
-      const dt = (now - lastTime) / 1000;
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
 
-      const halfWidth = marqueeTrack.scrollWidth / 2;
+      const halfWidth = getHalfWidth();
 
       if (!isUserInteracting && halfWidth > 0) {
-        marqueeWrapper.scrollLeft += scrollSpeedPxPerSec * dt;
-        if (marqueeWrapper.scrollLeft >= halfWidth) {
-          marqueeWrapper.scrollLeft -= halfWidth;
+        exactScrollLeft += scrollSpeedPxPerSec * dt;
+        if (exactScrollLeft >= halfWidth) {
+          exactScrollLeft -= halfWidth;
         }
+        marqueeWrapper.scrollLeft = exactScrollLeft;
       }
 
       requestAnimationFrame(stepMarquee);
     }
 
     marqueeWrapper.addEventListener('scroll', () => {
-      const halfWidth = marqueeTrack.scrollWidth / 2;
+      const halfWidth = getHalfWidth();
       if (halfWidth <= 0) return;
+
       if (marqueeWrapper.scrollLeft >= halfWidth) {
         marqueeWrapper.scrollLeft -= halfWidth;
-      } else if (marqueeWrapper.scrollLeft <= 0) {
+      } else if (marqueeWrapper.scrollLeft <= 0 && isUserInteracting) {
         marqueeWrapper.scrollLeft += halfWidth;
       }
+
       if (isUserInteracting) {
+        exactScrollLeft = marqueeWrapper.scrollLeft;
+        pauseAutoScroll(1800);
+      }
+    }, { passive: true });
+
+    marqueeWrapper.addEventListener('pointerdown', () => {
+      pauseAutoScroll(0);
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      if (isUserInteracting && !marqueeTrack.querySelector('.is-focused')) {
         pauseAutoScroll(1800);
       }
     }, { passive: true });
