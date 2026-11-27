@@ -161,30 +161,8 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* 7. Auto-Marquee 2 ô vừa 1 khung + Chạm dừng & Focus Mode */
-    .showcase-marquee-wrapper {
-      overflow: hidden;
-      position: relative;
-    }
-
-    .showcase-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: showcase-scroll 22s linear infinite;
-      will-change: transform;
-    }
-
-    .showcase-marquee-wrapper.paused .showcase-marquee-track,
-    .showcase-marquee-wrapper:hover .showcase-marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes showcase-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .showcase-marquee-track.has-focus .showcase-item:not(.is-focused) {
+    /* 7. Focus Mode cho băng chuyền 2 ô vừa 1 khung (vừa tự lướt vừa vuốt tay tự do) */
+    .showcase-track.has-focus .showcase-item:not(.is-focused) {
       opacity: 0.72;
     }
 
@@ -325,7 +303,7 @@
 
       </section>
 
-      <!-- TẦNG 3: BỘ SƯU TẬP NỔI BẬT (4 HÌNH TỰ CHẠY NGANG - 2 Ô VỪA 1 KHUNG + CHẠM DỪNG & FOCUS) -->
+      <!-- TẦNG 3: BỘ SƯU TẬP NỔI BẬT (4 HÌNH VỪA TỰ LƯỚT VỪA KÉO TAY ĐƯỢC - 2 Ô VỪA 1 KHUNG + FOCUS) -->
       <section class="bento-reveal delay-2 bg-white/85 backdrop-blur-sm border border-white/80 rounded-3xl p-3 shadow-sm">
         <div class="flex items-center justify-between mb-2.5 px-1">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-forest flex items-center gap-1.5">
@@ -333,12 +311,12 @@
             Bộ Sưu Tập Nổi Bật
           </h3>
           <span class="text-[10.5px] font-semibold text-forest/80 flex items-center gap-1">
-            <i data-lucide="hand" class="w-3 h-3"></i> Chạm để dừng
+            <i data-lucide="move-horizontal" class="w-3 h-3"></i> Tự chạy • Vuốt tự do
           </span>
         </div>
 
-        <div id="showcase-marquee" class="showcase-marquee-wrapper">
-          <div id="showcase-track" class="showcase-marquee-track gap-2.5 pr-2.5">
+        <div id="showcase-marquee" class="overflow-x-auto no-scrollbar">
+          <div id="showcase-track" class="showcase-track flex w-max gap-2.5">
 
             <!-- NHÓM 4 Ô GỐC (Mỗi ô rộng 176px để 2 ô vừa gọn 1 khung mobile) -->
             <a href="https://s.shopee.vn/2La5R6DY71" target="_blank" rel="noopener"
@@ -413,18 +391,18 @@
               </div>
             </a>
 
-            <!-- NHÂN ĐÔI 4 Ô ĐỂ TẠO VÒNG LẶP CHẠY NGANG LIỀN MẠCH -->
+            <!-- NHÂN ĐÔI 4 Ô ĐỂ TẠO VÒNG LẶP LIỀN MẠCH KHI TỰ CHẠY & VUỐT -->
             <a href="https://s.shopee.vn/2La5R6DY71" target="_blank" rel="noopener" aria-hidden="true"
                class="bento-card showcase-item shrink-0 w-[176px] bg-white rounded-2xl p-2.5 border border-forest/10 shadow-sm flex flex-col justify-between">
               <div>
                 <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-highland-sand mb-2 relative">
                   <img src="thumb_tra.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
                   <span class="absolute top-1.5 left-1.5 bg-forest text-highland-gold text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
-                    01 • Thanh lọc
+                    01 • Best seller
                   </span>
                 </div>
                 <h4 class="text-xs font-extrabold text-gray-900 truncate">Trà Gạo Lứt</h4>
-                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">Uống mát mỗi ngày</p>
+                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">Bổ khí dưỡng huyết, giảm tích nước hiệu quả</p>
               </div>
               <div class="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between text-[10.5px] font-bold text-forest">
                 <span>Khám phá</span>
@@ -438,11 +416,11 @@
                 <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-highland-sand mb-2 relative">
                   <img src="caphe3in1.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
                   <span class="absolute top-1.5 left-1.5 bg-shopee text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
-                    02 • Đậm vị
+                    02 • Must try
                   </span>
                 </div>
                 <h4 class="text-xs font-extrabold text-gray-900 truncate">Cà Phê 3in1</h4>
-                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">Pha nhanh chuẩn gu</p>
+                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">Đậm vị, sánh thơm như cà phê pha phin</p>
               </div>
               <div class="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between text-[10.5px] font-bold text-forest">
                 <span>Khám phá</span>
@@ -460,7 +438,7 @@
                   </span>
                 </div>
                 <h4 class="text-xs font-extrabold text-gray-900 truncate">Granola Ngũ Cốc</h4>
-                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">81% hạt loại 1</p>
+                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">81% hạt loại 1, không đường, sấy giòn cùng mật ong rừng nguyên chất</p>
               </div>
               <div class="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between text-[10.5px] font-bold text-forest">
                 <span>Khám phá</span>
@@ -468,17 +446,17 @@
               </div>
             </a>
 
-            <a href="https://s.shopee.vn/2qWLzhhPqN" target="_blank" rel="noopener" aria-hidden="true"
+            <a href="https://s.shopee.vn/1BO7xKdLon" target="_blank" rel="noopener" aria-hidden="true"
                class="bento-card showcase-item shrink-0 w-[176px] bg-white rounded-2xl p-2.5 border border-forest/10 shadow-sm flex flex-col justify-between">
               <div>
                 <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-highland-sand mb-2 relative">
-                  <img src="logo_tnf.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+                  <img src="mychu.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
                   <span class="absolute top-1.5 left-1.5 bg-highland-gold text-forest-dark text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
-                    04 • Đại ngàn
+                    04 • Healthy
                   </span>
                 </div>
-                <h4 class="text-xs font-extrabold text-gray-900 truncate">Combo Sống Khỏe</h4>
-                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">Ưu đãi cực hời</p>
+                <h4 class="text-xs font-extrabold text-gray-900 truncate">Mì chũ Rau Củ</h4>
+                <p class="text-[10.5px] text-gray-500 truncate mt-0.5">Mì gói healthy, không chiên - không phẩm màu - không chất bảo</p>
               </div>
               <div class="mt-2 pt-1.5 border-t border-gray-100 flex items-center justify-between text-[10.5px] font-bold text-forest">
                 <span>Khám phá</span>
@@ -632,27 +610,81 @@
   <script>
     lucide.createIcons();
 
-    // Tương tác chạm dừng + Focus Mode cho băng chuyền 2 ô vừa 1 khung
+    // Băng chuyền vừa tự lướt nhẹ vừa cho người dùng vuốt tay tự do + Focus Mode
     const marqueeWrapper = document.getElementById('showcase-marquee');
     const marqueeTrack = document.getElementById('showcase-track');
     const showcaseItems = document.querySelectorAll('.showcase-item');
 
+    let isUserInteracting = false;
+    let resumeTimer = null;
+    let lastTime = null;
+    const scrollSpeedPxPerSec = 28;
+
     function clearFocus() {
-      marqueeWrapper.classList.remove('paused');
       marqueeTrack.classList.remove('has-focus');
       showcaseItems.forEach(el => el.classList.remove('is-focused'));
     }
 
+    function pauseAutoScroll(delayResumeMs = 1800) {
+      isUserInteracting = true;
+      clearTimeout(resumeTimer);
+      if (delayResumeMs > 0) {
+        resumeTimer = setTimeout(() => {
+          isUserInteracting = false;
+          clearFocus();
+          lastTime = performance.now();
+        }, delayResumeMs);
+      }
+    }
+
+    function stepMarquee(now) {
+      if (lastTime === null) lastTime = now;
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      const halfWidth = marqueeTrack.scrollWidth / 2;
+
+      if (!isUserInteracting && halfWidth > 0) {
+        marqueeWrapper.scrollLeft += scrollSpeedPxPerSec * dt;
+        if (marqueeWrapper.scrollLeft >= halfWidth) {
+          marqueeWrapper.scrollLeft -= halfWidth;
+        }
+      }
+
+      requestAnimationFrame(stepMarquee);
+    }
+
+    marqueeWrapper.addEventListener('scroll', () => {
+      const halfWidth = marqueeTrack.scrollWidth / 2;
+      if (halfWidth <= 0) return;
+      if (marqueeWrapper.scrollLeft >= halfWidth) {
+        marqueeWrapper.scrollLeft -= halfWidth;
+      } else if (marqueeWrapper.scrollLeft <= 0) {
+        marqueeWrapper.scrollLeft += halfWidth;
+      }
+      if (isUserInteracting) {
+        pauseAutoScroll(1800);
+      }
+    }, { passive: true });
+
+    marqueeWrapper.addEventListener('touchstart', () => {
+      pauseAutoScroll(0);
+    }, { passive: true });
+
+    marqueeWrapper.addEventListener('touchend', () => {
+      pauseAutoScroll(1800);
+    }, { passive: true });
+
     showcaseItems.forEach(item => {
       item.addEventListener('touchstart', () => {
-        marqueeWrapper.classList.add('paused');
+        pauseAutoScroll(0);
         marqueeTrack.classList.add('has-focus');
         showcaseItems.forEach(el => el.classList.remove('is-focused'));
         item.classList.add('is-focused');
       }, { passive: true });
 
       item.addEventListener('mouseenter', () => {
-        marqueeWrapper.classList.add('paused');
+        pauseAutoScroll(0);
         marqueeTrack.classList.add('has-focus');
         item.classList.add('is-focused');
       });
@@ -661,13 +693,12 @@
         item.classList.remove('is-focused');
         if (!marqueeTrack.querySelector('.is-focused')) {
           clearFocus();
+          pauseAutoScroll(1000);
         }
       });
     });
 
-    document.addEventListener('touchend', () => {
-      setTimeout(clearFocus, 600);
-    }, { passive: true });
+    requestAnimationFrame(stepMarquee);
 
     // Đóng/Mở cụm 3 Group Zalo
     function toggleZaloGroups() {
